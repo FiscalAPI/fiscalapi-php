@@ -34,7 +34,7 @@ interface InvoiceServiceInterface extends FiscalApiServiceInterface
      * Escala decimal: el SAT valida la cantidad de decimales de varios campos y json_encode descarta los
      * ceros finales de un float (0.160000 se transmite como 0.16, lo que provoca CFDI40179 en
      * cfdi:TasaOCuota y CCE122 en cce20:TotalUSD). Para conservar la escala, esos campos se envían como
-     * string con los decimales literales: 'taxRate' => '0.160000', 'tipoCambioUSD' => '16.9722',
+     * string con los decimales literales: 'taxRate' => '0.160000', 'base' => '2.500000', 'tipoCambioUSD' => '16.9722',
      * 'cantidadAduana' => '1.000', 'valorUnitarioAduana' => '120.00', 'valorDolares' => '120.00'.
      * La API acepta número o string en los campos decimales.
      *
