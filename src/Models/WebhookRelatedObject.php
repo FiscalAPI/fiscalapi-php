@@ -30,7 +30,7 @@ final class WebhookRelatedObject
     }
 
     /**
-     * Tipo de recurso: 'invoice', 'download_request', 'download_rule' o 'webhook' (el de
+     * Tipo de recurso: 'invoice', 'download_request', 'download_rule', 'person' o 'webhook' (el de
      * WebhookEventTypes::WEBHOOK_TEST); el conjunto puede crecer.
      */
     public function getType(): ?string
