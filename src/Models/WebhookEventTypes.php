@@ -38,6 +38,15 @@ final class WebhookEventTypes
      */
     public const WEBHOOK_TEST = 'webhook.test';
 
+    /** El saldo de un tipo de crédito bajó al nivel 'low'; el tipo está en getCreditType(). */
+    public const CREDIT_BALANCE_LOW = 'credit_balance.low';
+
+    /** El saldo de un tipo de crédito llegó al nivel 'critical'; el tipo está en getCreditType(). */
+    public const CREDIT_BALANCE_CRITICAL = 'credit_balance.critical';
+
+    /** El saldo de un tipo de crédito se agotó ('depleted'); el tipo está en getCreditType(). */
+    public const CREDIT_BALANCE_DEPLETED = 'credit_balance.depleted';
+
     /**
      * Contenedor de constantes: no se instancia.
      */

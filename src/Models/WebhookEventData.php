@@ -16,16 +16,20 @@ final class WebhookEventData
 
     private ?string $reason;
 
+    private ?string $creditType;
+
     public function __construct(
         ?WebhookRelatedObject $relatedObject,
         ?string $status,
         ?string $previousStatus,
-        ?string $reason = null
+        ?string $reason = null,
+        ?string $creditType = null
     ) {
         $this->relatedObject = $relatedObject;
         $this->status = $status;
         $this->previousStatus = $previousStatus;
         $this->reason = $reason;
+        $this->creditType = $creditType;
     }
 
     /**
@@ -57,5 +61,11 @@ final class WebhookEventData
     public function getReason(): ?string
     {
         return $this->reason;
+    }
+
+    /** Código del tipo de crédito ('stamp', 'validation', 'ticket') en los eventos credit_balance.*; null en los demás. */
+    public function getCreditType(): ?string
+    {
+        return $this->creditType;
     }
 }
