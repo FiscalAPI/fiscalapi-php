@@ -143,6 +143,8 @@ interface InvoiceServiceInterface extends FiscalApiServiceInterface
      * Idempotent-Replayed: true; otra petición con la misma llave de idempotencia responde 422, y una original
      * que aún se procesa, 409. Sin ella, el header no se envía.
      *
+     * Un 422 también llega cuando el emisor va por id y la llave privada (.key) de su CSD guardado no tiene su contraseña; hay que volver a cargar el certificado (.cer) y la llave privada (.key) con su contraseña, y reintentar con una llave de idempotencia nueva.
+     *
      * @param array $data Datos de la factura
      * @param string|null $idempotencyKey Valor del header Idempotency-Key, o null para no enviarlo
      * @return FiscalApiHttpResponseInterface
@@ -151,6 +153,7 @@ interface InvoiceServiceInterface extends FiscalApiServiceInterface
 
     /**
      * Cancela una factura
+     * Al cancelar por referencias (con id), un 422 también llega cuando la llave privada (.key) del CSD guardado del emisor no tiene su contraseña; hay que volver a cargar el certificado (.cer) y la llave privada (.key) con su contraseña.
      * 
      * @param array $data Solicitud para cancelar factura
      * @return FiscalApiHttpResponseInterface
