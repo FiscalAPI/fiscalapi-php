@@ -603,11 +603,13 @@ certificado debe corresponder a una persona registrada en el tenant.
 ```php
 $client = new \Fiscalapi\Services\FiscalApiClient($settings);
 
-$apiResponse = $client->getManifestService()->sign([
+$data = [
     'base64Cer' => base64_encode(file_get_contents('/ruta/a/fiel.cer')),
     'base64Key' => base64_encode(file_get_contents('/ruta/a/fiel.key')),
     'password' => 'contraseña de la llave privada',
-]);
+];
+
+$apiResponse = $client->getManifestService()->sign($data);
 
 $json = $apiResponse->getJson();
 
@@ -616,6 +618,12 @@ file_put_contents($json['data']['fileName'], base64_decode($json['data']['base64
 ```
 
 Al firmar, todas las personas del tenant con el RFC del certificado quedan con `manifestStatusId` en `Signed`.
+
+Con una llave de idempotencia (opcional, de 1 a 64 caracteres), repetir la misma petición en 24 h devuelve la respuesta original en lugar de firmar otra vez, también si fue un error. El SDK no genera la llave de idempotencia ni reintenta: la pasa como segundo argumento. Para reenviar después de un error, usa una llave nueva.
+
+```php
+$apiResponse = $client->getManifestService()->sign($data, '550e8400-e29b-41d4-a716-446655440000');
+```
 
 Hay un ejemplo ejecutable en
 [`examples/EjemplosFirmaManifiestos.php`](examples/EjemplosFirmaManifiestos.php).

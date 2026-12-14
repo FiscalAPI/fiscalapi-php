@@ -12,6 +12,8 @@ use InvalidArgumentException;
  */
 class ManifestService implements ManifestServiceInterface
 {
+    private const IDEMPOTENCY_KEY_HEADER = 'Idempotency-Key';
+
     protected FiscalApiHttpClientInterface $httpClient;
     protected string $resourcePath = 'manifests';
 
@@ -28,16 +30,16 @@ class ManifestService implements ManifestServiceInterface
     /**
      * {@inheritdoc}
      */
-    public function sign(array $data): FiscalApiHttpResponseInterface
+    public function sign(array $data, ?string $idempotencyKey = null): FiscalApiHttpResponseInterface
     {
         $this->validateSignRequest($data);
 
-        return $this->httpClient->post(
-            $this->buildResourceUrl(),
-            [
-                'data' => $data
-            ]
-        );
+        $options = ['data' => $data];
+        if ($idempotencyKey !== null) {
+            $options['headers'] = [self::IDEMPOTENCY_KEY_HEADER => $idempotencyKey];
+        }
+
+        return $this->httpClient->post($this->buildResourceUrl(), $options);
     }
 
     /**

@@ -74,4 +74,15 @@ final class MeServiceTest extends TestCase
             $me['balances']
         );
     }
+
+    public function testGetReturnsTheTenantAndOwnerNamesOfTheRealResponse(): void
+    {
+        $this->api->respondWith(FakeFiscalApiHttpClient::readFixture('me-context.json'));
+
+        $me = (new MeService($this->api))->get()->getJson()['data'];
+
+        self::assertSame('3f1c2a7e-5b4d-4e6f-9a8b-0c1d2e3f4a5b', $me['tenantId']);
+        self::assertSame('ESCUELA KEMPER URGATE', $me['tenantName']);
+        self::assertSame('ESCUELA KEMPER URGATE', $me['ownerName']);
+    }
 }
