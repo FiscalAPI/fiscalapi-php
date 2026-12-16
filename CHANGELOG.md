@@ -9,6 +9,10 @@ Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a qui
 - `getReportRuleService()` (`ReportRuleServiceInterface`/`ReportRuleService`): reglas de reporte, el logo y los colores del PDF de los CFDI por RFC emisor. `list()` (`GET /api/v4/reportrules`, sin paginar), `getById($id)`, `create($request)` (devuelve el id en `data`), `update($id, $request)` (devuelve `true` en `data`; el id del cuerpo se toma de `$id`) y `delete($id)` (devuelve `true` en `data`).
 - `getReportService()->list()` (`ReportServiceInterface`/`ReportService`): `GET /api/v4/reports`, los reportes que puede usar una regla en sus campos `*ReportId`, sin paginar.
 
+### Cambiado
+
+- Reglas de reporte: editar o eliminar la regla predeterminada de FiscalAPI (id `1`) responde 404 (`No such resource for the given Id: 1`), como al consultarla, en lugar de 403 `Operation denied.`: fuera de FiscalAPI esa regla no existe.
+
 ## [4.0.484] - 2026-12-10
 
 ### Agregado
