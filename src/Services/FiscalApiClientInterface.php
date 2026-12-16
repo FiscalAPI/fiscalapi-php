@@ -109,6 +109,20 @@ interface FiscalApiClientInterface
     public function getMeService(): MeServiceInterface;
 
     /**
+     * Obtiene el servicio de reglas de reporte (logo y colores del PDF de los CFDI).
+     *
+     * @return ReportRuleServiceInterface
+     */
+    public function getReportRuleService(): ReportRuleServiceInterface;
+
+    /**
+     * Obtiene el servicio de reportes disponibles para las reglas de reporte.
+     *
+     * @return ReportServiceInterface
+     */
+    public function getReportService(): ReportServiceInterface;
+
+    /**
      * Obtiene el cliente HTTP subyacente.
      *
      * @return FiscalApiHttpClientInterface

@@ -2,6 +2,13 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.486] - 2026-12-16
+
+### Agregado
+
+- `getReportRuleService()` (`ReportRuleServiceInterface`/`ReportRuleService`): reglas de reporte, el logo y los colores del PDF de los CFDI por RFC emisor. `list()` (`GET /api/v4/reportrules`, sin paginar), `getById($id)`, `create($request)` (devuelve el id en `data`), `update($id, $request)` (devuelve `true` en `data`; el id del cuerpo se toma de `$id`) y `delete($id)` (devuelve `true` en `data`).
+- `getReportService()->list()` (`ReportServiceInterface`/`ReportService`): `GET /api/v4/reports`, los reportes que puede usar una regla en sus campos `*ReportId`, sin paginar.
+
 ## [4.0.484] - 2026-12-10
 
 ### Agregado
