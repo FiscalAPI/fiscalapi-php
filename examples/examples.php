@@ -1503,6 +1503,50 @@ try {
     //    consoleLog($apiResponse);
 
 
+    // *******REGLAS DE REPORTE **************//
+
+    // Listar las reglas de reporte del tenant (sin paginar)
+    // $apiResponse = $client->getReportRuleService()->list();
+    // consoleLog($apiResponse);
+
+    // Obtener regla de reporte por ID
+    // $apiResponse = $client->getReportRuleService()->getById('38b64b6d-1066-4db6-a08e-1e268cbf49c1');
+    // consoleLog($apiResponse);
+
+    // Crear regla de reporte para el RFC EKU9003173C9 (logo PNG en base64 y colores #RRGGBB)
+    //    $reportRuleData = [
+    //        'tin' => 'EKU9003173C9',
+    //        'base64Logo' => 'iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAIAAABiouoDAAAAhUlEQVR42u3WMQ2AQBBEUXzgBC3IoUAB+nACVAQBDCSTd9nmrvzF7Rv2cYnO8TjjNN/z1vuwrdn5LFCiznUtCRSqUxIoV6chULROVaDQb10SKLfLGgJFN33PmucgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDvrPQSdVwNEAgpjJaAAAAABJRU5ErkJggg==',
+    //        'bandColor' => '#E01B84',
+    //        'fontColor' => '#FFFFFF'
+    //    ];
+    //    $apiResponse = $client->getReportRuleService()->create($reportRuleData);
+    //    consoleLog($apiResponse);
+
+    // Actualizar regla de reporte: el id va en la ruta; el cuerpo lleva el logo, los colores y los cinco ids de reporte
+    //    $updateData = [
+    //        'tin' => 'EKU9003173C9',
+    //        'base64Logo' => 'iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAIAAABiouoDAAAAhUlEQVR42u3WMQ2AQBBEUXzgBC3IoUAB+nACVAQBDCSTd9nmrvzF7Rv2cYnO8TjjNN/z1vuwrdn5LFCiznUtCRSqUxIoV6chULROVaDQb10SKLfLGgJFN33PmucgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDvrPQSdVwNEAgpjJaAAAAABJRU5ErkJggg==',
+    //        'bandColor' => '#1A2B3C',
+    //        'fontColor' => '#FFFFFF',
+    //        'incomeReportId' => 'SYS-REPORT-0001',
+    //        'creditNoteReportId' => 'SYS-REPORT-0002',
+    //        'paymentReportId' => 'SYS-REPORT-0003',
+    //        'payrollReportId' => 'SYS-REPORT-0004',
+    //        'transportationReportId' => 'SYS-REPORT-0005'
+    //    ];
+    //    $apiResponse = $client->getReportRuleService()->update('38b64b6d-1066-4db6-a08e-1e268cbf49c1', $updateData);
+    //    consoleLog($apiResponse);
+
+    // Eliminar regla de reporte
+    // $apiResponse = $client->getReportRuleService()->delete('38b64b6d-1066-4db6-a08e-1e268cbf49c1');
+    // consoleLog($apiResponse);
+
+    // Listar los reportes disponibles para los campos *ReportId de una regla (sin paginar)
+    // $apiResponse = $client->getReportService()->list();
+    // consoleLog($apiResponse);
+
+
     /**********SOLICITUDES DE DESCARGA MASIVA ***********/
 
     // Obtener lista paginada de solicitudes de descarga masiva (pageNumber=1, pageSize=2)

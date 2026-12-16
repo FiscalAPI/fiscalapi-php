@@ -1,0 +1,18 @@
+{
+  "data": [
+    {
+      "id": "SYS-REPORT-0001",
+      "description": "Factura de ingreso (sistema)",
+      "category": "System"
+    },
+    {
+      "id": "CUSTOM-REPORT-0001",
+      "description": "Reporte personalizado",
+      "category": "Custom"
+    }
+  ],
+  "succeeded": true,
+  "message": "",
+  "details": "",
+  "httpStatusCode": 200
+}

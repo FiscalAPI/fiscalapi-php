@@ -1,0 +1,23 @@
+{
+  "data": [
+    {
+      "tin": "EKU9003173C9",
+      "bandColor": "#E01B84",
+      "fontColor": "#FFFFFF",
+      "incomeReportId": "SYS-REPORT-0001",
+      "creditNoteReportId": "SYS-REPORT-0002",
+      "paymentReportId": "SYS-REPORT-0003",
+      "payrollReportId": "SYS-REPORT-0004",
+      "transportationReportId": "SYS-REPORT-0005",
+      "base64Logo": "iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAIAAABiouoDAAAAhUlEQVR42u3WMQ2AQBBEUXzgBC3IoUAB+nACVAQBDCSTd9nmrvzF7Rv2cYnO8TjjNN/z1vuwrdn5LFCiznUtCRSqUxIoV6chULROVaDQb10SKLfLGgJFN33PmucgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDvrPQSdVwNEAgpjJaAAAAABJRU5ErkJggg==",
+      "tenantId": "3f1c2a7e-5b4d-4e6f-9a8b-0c1d2e3f4a5b",
+      "id": "38b64b6d-1066-4db6-a08e-1e268cbf49c1",
+      "createdAt": "2026-12-15T23:51:38.219",
+      "updatedAt": "2026-12-15T23:51:38.219"
+    }
+  ],
+  "succeeded": true,
+  "message": "",
+  "details": "",
+  "httpStatusCode": 200
+}

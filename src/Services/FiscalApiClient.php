@@ -22,6 +22,8 @@ class FiscalApiClient implements FiscalApiClientInterface
     private ?ManifestServiceInterface $manifestService = null;
     private ?TicketServiceInterface $ticketService = null;
     private ?MeServiceInterface $meService = null;
+    private ?ReportRuleServiceInterface $reportRuleService = null;
+    private ?ReportServiceInterface $reportService = null;
 
 
 
@@ -200,6 +202,30 @@ class FiscalApiClient implements FiscalApiClientInterface
         }
 
         return $this->meService;
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function getReportRuleService(): ReportRuleServiceInterface
+    {
+        if ($this->reportRuleService === null) {
+            $this->reportRuleService = new ReportRuleService($this->httpClient);
+        }
+
+        return $this->reportRuleService;
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function getReportService(): ReportServiceInterface
+    {
+        if ($this->reportService === null) {
+            $this->reportService = new ReportService($this->httpClient);
+        }
+
+        return $this->reportService;
     }
 
     /**
