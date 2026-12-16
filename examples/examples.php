@@ -1516,7 +1516,7 @@ try {
     // Crear regla de reporte para el RFC EKU9003173C9 (logo PNG en base64 y colores #RRGGBB)
     //    $reportRuleData = [
     //        'tin' => 'EKU9003173C9',
-    //        'base64Logo' => 'iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAIAAABiouoDAAAAhUlEQVR42u3WMQ2AQBBEUXzgBC3IoUAB+nACVAQBDCSTd9nmrvzF7Rv2cYnO8TjjNN/z1vuwrdn5LFCiznUtCRSqUxIoV6chULROVaDQb10SKLfLGgJFN33PmucgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDvrPQSdVwNEAgpjJaAAAAABJRU5ErkJggg==',
+    //        'base64Logo' => 'iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAIAAABiouoDAAAAhUlEQVR42u3WMQ2AQBBEUXzgBC3IoUAB+nACVAQBDCSTd9nmrvzF7Rv2cYnO8TjjNN/z1vuwrdn5LFCiznUtCRSqUxIoV6chULROVaDQb10SKLfLGgJFN33PmucgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDvrPQSdVwNEAgpjJaAAAAABJRU5ErkJggg==',
     //        'bandColor' => '#E01B84',
     //        'fontColor' => '#FFFFFF'
     //    ];
@@ -1526,7 +1526,7 @@ try {
     // Actualizar regla de reporte: el id va en la ruta; el cuerpo lleva el logo, los colores y los cinco ids de reporte
     //    $updateData = [
     //        'tin' => 'EKU9003173C9',
-    //        'base64Logo' => 'iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAIAAABiouoDAAAAhUlEQVR42u3WMQ2AQBBEUXzgBC3IoUAB+nACVAQBDCSTd9nmrvzF7Rv2cYnO8TjjNN/z1vuwrdn5LFCiznUtCRSqUxIoV6chULROVaDQb10SKLfLGgJFN33PmucgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDvrPQSdVwNEAgpjJaAAAAABJRU5ErkJggg==',
+    //        'base64Logo' => 'iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAIAAABiouoDAAAAhUlEQVR42u3WMQ2AQBBEUXzgBC3IoUAB+nACVAQBDCSTd9nmrvzF7Rv2cYnO8TjjNN/z1vuwrdn5LFCiznUtCRSqUxIoV6chULROVaDQb10SKLfLGgJFN33PmucgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDuIgDvrPQSdVwNEAgpjJaAAAAABJRU5ErkJggg==',
     //        'bandColor' => '#1A2B3C',
     //        'fontColor' => '#FFFFFF',
     //        'incomeReportId' => 'SYS-REPORT-0001',
