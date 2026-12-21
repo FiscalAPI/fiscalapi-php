@@ -686,8 +686,11 @@ switch ($event->getType()) {
 - `WebhookEvent` es el mismo sobre para todo evento: `getId()`, `getType()` (texto; compárelo con las constantes de
   `WebhookEventTypes`), `getCreatedAt()` (`DateTimeImmutable` en UTC), `getPersonId()` (null si el recurso no tiene
   persona) y `getData()` con `getRelatedObject()` (`getId()`, `getType()`, `getUrl()`), `getStatus()`,
-  `getPreviousStatus()` y `getReason()` (null salvo en `invoice.cancellation_rejected`, donde dice por qué no procedió la
-  cancelación).
+  `getPreviousStatus()` y `getReason()` (por qué no procedió la cancelación en `invoice.cancellation_rejected`, la vía del
+  pago en `usage_order.paid` y por qué cambió el esquema de cobro en `billing_scheme.*`; null en los demás).
+- Los eventos del pago por uso (`usage_order.*`, cuyo recurso es la orden con url `/api/v4/pay-as-you-go/orders/{id}`, y
+  `billing_scheme.*`, cuyo recurso es la persona owner del tenant) son de selección explícita: un webhook suscrito a `*` no
+  los recibe; hay que listarlos en sus eventos.
 - `getRelatedObject()->getUrl()` es la ruta relativa del GET v4 del recurso (`/api/v4/invoices/{id}`); para leerlo, use el
   servicio de su tipo con `getRelatedObject()->getId()`.
 - El botón "Enviar prueba" del webhook (`POST /api/v4/webhooks/{id}/test`) envía `WebhookEventTypes::WEBHOOK_TEST`

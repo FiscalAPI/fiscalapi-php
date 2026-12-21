@@ -57,7 +57,11 @@ final class WebhookEventData
         return $this->previousStatus;
     }
 
-    /** Por qué no procedió la cancelación (invoice.cancellation_rejected); null en los demás eventos. */
+    /**
+     * El motivo del cambio; null en los demás eventos. En invoice.cancellation_rejected, por qué no procedió la
+     * cancelación. En usage_order.paid, la vía del pago: 'automaticCharge' o 'checkout'. En billing_scheme.*, por qué
+     * cambió el esquema: 'accepted', 'restored', 'overdue', 'uncollectible' o 'ended'.
+     */
     public function getReason(): ?string
     {
         return $this->reason;
