@@ -692,7 +692,8 @@ switch ($event->getType()) {
   `billing_scheme.*`, cuyo recurso es la persona owner del tenant) son de selección explícita: un webhook suscrito a `*` no
   los recibe; hay que listarlos en sus eventos.
 - `getRelatedObject()->getUrl()` es la ruta relativa del GET v4 del recurso (`/api/v4/invoices/{id}`); para leerlo, use el
-  servicio de su tipo con `getRelatedObject()->getId()`.
+  servicio de su tipo con `getRelatedObject()->getId()`. La orden de pago por uso (`usage_order`) no
+  tiene servicio en el SDK: lea su url con una API key con el permiso `Billing.Read`.
 - El botón "Enviar prueba" del webhook (`POST /api/v4/webhooks/{id}/test`) envía `WebhookEventTypes::WEBHOOK_TEST`
   (`webhook.test`), cuyo `relatedObject` es el webhook mismo (tipo `webhook`, url `/api/v4/webhooks/{id}`), sin persona
   ni estados; no se suscribe.
