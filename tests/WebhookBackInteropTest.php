@@ -54,6 +54,23 @@ final class WebhookBackInteropTest extends TestCase
         . '"/api/v4/people/rl-test-wh011-owner-a000000000000000"},"status":"critical","previousStatus":"low",'
         . '"reason":null,"creditType":"stamp"}}';
 
+    // Los sobres del pago por uso: la orden en usage_order.* y el owner del tenant en billing_scheme.*.
+    private const USAGE_ORDER_ID = '7e1d2c3b-0000-4000-8000-0000000000d4';
+
+    private const PAID_USAGE_ORDER_BODY =
+        '{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"usage_order.paid","createdAt":"2026-10-12T18:47:53Z",'
+        . '"personId":"4b1c2d3e-0000-4000-8000-000000000002","data":{"relatedObject":{"id":'
+        . '"7e1d2c3b-0000-4000-8000-0000000000d4","type":"usage_order","url":'
+        . '"/api/v4/pay-as-you-go/orders/7e1d2c3b-0000-4000-8000-0000000000d4"},"status":"paid","previousStatus":"open",'
+        . '"reason":"automaticCharge","creditType":null}}';
+
+    private const PREPAID_BILLING_SCHEME_BODY =
+        '{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"billing_scheme.prepaid","createdAt":"2026-10-12T18:47:53Z",'
+        . '"personId":"4b1c2d3e-0000-4000-8000-000000000002","data":{"relatedObject":{"id":'
+        . '"4b1c2d3e-0000-4000-8000-000000000002","type":"person","url":'
+        . '"/api/v4/people/4b1c2d3e-0000-4000-8000-000000000002"},"status":"Prepaid","previousStatus":"PayAsYouGo",'
+        . '"reason":"overdue","creditType":null}}';
+
     // El sobre de "Enviar prueba" del back (POST /api/v4/webhooks/{id}/test): el recurso es el webhook mismo.
     private const WEBHOOK_TEST_BODY =
         '{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"webhook.test","createdAt":"2026-10-12T18:47:53Z",'
@@ -102,6 +119,42 @@ final class WebhookBackInteropTest extends TestCase
         self::assertSame('person', $event->getData()->getRelatedObject()->getType());
         self::assertSame(self::CREDIT_BALANCE_OWNER_ID, $event->getData()->getRelatedObject()->getId());
         self::assertSame('/api/v4/people/' . self::CREDIT_BALANCE_OWNER_ID, $event->getData()->getRelatedObject()->getUrl());
+    }
+
+    public function testAUsageOrderEventReadsTheOrderItsStatusesAndThePaymentReason(): void
+    {
+        $secret = BackWebhookSigner::generateSecret();
+        $headers = BackWebhookSigner::headers(self::EVENT_ID, self::TIMESTAMP, self::PAID_USAGE_ORDER_BODY, $secret);
+
+        $event = $this->deliver($headers, self::PAID_USAGE_ORDER_BODY, $secret);
+
+        self::assertSame(WebhookEventTypes::USAGE_ORDER_PAID, $event->getType());
+        self::assertSame(self::PERSON_ID, $event->getPersonId());
+        self::assertSame(self::USAGE_ORDER_ID, $event->getData()->getRelatedObject()->getId());
+        self::assertSame('usage_order', $event->getData()->getRelatedObject()->getType());
+        self::assertSame('/api/v4/pay-as-you-go/orders/' . self::USAGE_ORDER_ID, $event->getData()->getRelatedObject()->getUrl());
+        self::assertSame('paid', $event->getData()->getStatus());
+        self::assertSame('open', $event->getData()->getPreviousStatus());
+        self::assertSame('automaticCharge', $event->getData()->getReason());
+        self::assertNull($event->getData()->getCreditType());
+    }
+
+    public function testABillingSchemeEventReadsTheOwnerTheSchemesAndTheReason(): void
+    {
+        $secret = BackWebhookSigner::generateSecret();
+        $headers = BackWebhookSigner::headers(self::EVENT_ID, self::TIMESTAMP, self::PREPAID_BILLING_SCHEME_BODY,
+            $secret);
+
+        $event = $this->deliver($headers, self::PREPAID_BILLING_SCHEME_BODY, $secret);
+
+        self::assertSame(WebhookEventTypes::BILLING_SCHEME_PREPAID, $event->getType());
+        self::assertSame(self::PERSON_ID, $event->getPersonId());
+        self::assertSame(self::PERSON_ID, $event->getData()->getRelatedObject()->getId());
+        self::assertSame('person', $event->getData()->getRelatedObject()->getType());
+        self::assertSame('/api/v4/people/' . self::PERSON_ID, $event->getData()->getRelatedObject()->getUrl());
+        self::assertSame('Prepaid', $event->getData()->getStatus());
+        self::assertSame('PayAsYouGo', $event->getData()->getPreviousStatus());
+        self::assertSame('overdue', $event->getData()->getReason());
     }
 
     public function testARejectedCancellationCarriesTheReason(): void
@@ -180,6 +233,12 @@ final class WebhookBackInteropTest extends TestCase
         self::assertSame('credit_balance.low', WebhookEventTypes::CREDIT_BALANCE_LOW);
         self::assertSame('credit_balance.critical', WebhookEventTypes::CREDIT_BALANCE_CRITICAL);
         self::assertSame('credit_balance.depleted', WebhookEventTypes::CREDIT_BALANCE_DEPLETED);
+        self::assertSame('usage_order.open', WebhookEventTypes::USAGE_ORDER_OPEN);
+        self::assertSame('usage_order.paid', WebhookEventTypes::USAGE_ORDER_PAID);
+        self::assertSame('usage_order.waived', WebhookEventTypes::USAGE_ORDER_WAIVED);
+        self::assertSame('usage_order.uncollectible', WebhookEventTypes::USAGE_ORDER_UNCOLLECTIBLE);
+        self::assertSame('billing_scheme.pay_as_you_go', WebhookEventTypes::BILLING_SCHEME_PAY_AS_YOU_GO);
+        self::assertSame('billing_scheme.prepaid', WebhookEventTypes::BILLING_SCHEME_PREPAID);
     }
 
     public function testACreatedAtWithAnOffsetIsReadInUtc(): void

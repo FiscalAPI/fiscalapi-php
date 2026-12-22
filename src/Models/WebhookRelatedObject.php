@@ -30,8 +30,8 @@ final class WebhookRelatedObject
     }
 
     /**
-     * Tipo de recurso: 'invoice', 'download_request', 'download_rule', 'person' o 'webhook' (el de
-     * WebhookEventTypes::WEBHOOK_TEST); el conjunto puede crecer.
+     * Tipo de recurso: 'invoice', 'download_request', 'download_rule', 'person', 'usage_order' (url
+     * '/api/v4/pay-as-you-go/orders/{id}') o 'webhook' (el de WebhookEventTypes::WEBHOOK_TEST); el conjunto puede crecer.
      */
     public function getType(): ?string
     {
