@@ -20,6 +20,9 @@ final class WebhookEventTypes
     /** La cancelación en proceso se rechazó y la factura volvió a vigente ('C' → 'V'). */
     public const INVOICE_CANCELLATION_REJECTED = 'invoice.cancellation_rejected';
 
+    /** Fiscalapi confirmó el timbrado de una factura cuya respuesta pudo no llegar; la factura está vigente (→ 'V'). */
+    public const INVOICE_RECOVERED = 'invoice.recovered';
+
     /** La solicitud de descarga masiva terminó con éxito (→ '3'). */
     public const DOWNLOAD_REQUEST_COMPLETED = 'download_request.completed';
 

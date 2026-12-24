@@ -227,6 +227,7 @@ final class WebhookBackInteropTest extends TestCase
         self::assertSame('invoice.cancellation_requested', WebhookEventTypes::INVOICE_CANCELLATION_REQUESTED);
         self::assertSame('invoice.canceled', WebhookEventTypes::INVOICE_CANCELED);
         self::assertSame('invoice.cancellation_rejected', WebhookEventTypes::INVOICE_CANCELLATION_REJECTED);
+        self::assertSame('invoice.recovered', WebhookEventTypes::INVOICE_RECOVERED);
         self::assertSame('download_request.completed', WebhookEventTypes::DOWNLOAD_REQUEST_COMPLETED);
         self::assertSame('download_request.abandoned', WebhookEventTypes::DOWNLOAD_REQUEST_ABANDONED);
         self::assertSame('download_rule.suspended', WebhookEventTypes::DOWNLOAD_RULE_SUSPENDED);
