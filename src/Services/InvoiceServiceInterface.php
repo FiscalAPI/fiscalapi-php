@@ -142,6 +142,9 @@ interface InvoiceServiceInterface extends FiscalApiServiceInterface
      * Repetir la misma petición con la misma llave de idempotencia dentro de 24 h devuelve la respuesta original con el header
      * Idempotent-Replayed: true; otra petición con la misma llave de idempotencia responde 422, y una original
      * que aún se procesa, 409. Sin ella, el header no se envía.
+     * Si un 500 dice que no se recibió a tiempo la confirmación del timbrado, repite la misma petición con la misma
+     * llave cada minuto: responde 409 durante la verificación y después la factura, o la emite de nuevo si no se
+     * timbró. No uses una llave nueva.
      *
      * Un 422 también llega cuando el emisor va por id y la llave privada (.key) de su CSD guardado no tiene su
      * contraseña; hay que volver a cargar el certificado (.cer) y la llave privada (.key) con su contraseña y, si
