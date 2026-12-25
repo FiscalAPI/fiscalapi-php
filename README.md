@@ -346,7 +346,7 @@ $invoice = [
 $apiResponse = $client->getInvoiceService()->create($invoice);
 ```
 
-Con una llave de idempotencia (opcional, de 1 a 64 caracteres), repetir la misma petición devuelve la factura original en lugar de crearla otra vez. El SDK no genera la llave de idempotencia ni reintenta: la pasa como segundo argumento.
+Con una llave de idempotencia (opcional, de 1 a 64 caracteres), repetir la misma petición devuelve la factura original en lugar de crearla otra vez. Si un 500 dice que no se recibió a tiempo la confirmación del timbrado, repite la misma petición con la misma llave cada minuto: responde 409 durante la verificación y después la factura, o la emite de nuevo si no se timbró. No uses una llave nueva. El SDK no genera la llave de idempotencia ni reintenta: la pasa como segundo argumento.
 
 ```php
 $apiResponse = $client->getInvoiceService()->create($invoice, '550e8400-e29b-41d4-a716-446655440000');
