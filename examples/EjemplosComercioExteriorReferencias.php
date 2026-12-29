@@ -54,7 +54,7 @@ $productoCigarrosSinImpuestosId = "<producto-cigarros-sin-impuestos-id>";   // C
 
 // Tipo de cambio del dolar publicado por el DOF para la fecha del comprobante.
 // Si no corresponde, el SAT responde CCE121 e indica el valor esperado en el mensaje.
-$tipoCambioUSD = "16.9722";
+$tipoCambioUSD = "19.9072";
 
 // Definir la fecha actual
 $currentDate = getCurrentDate();
@@ -77,6 +77,7 @@ try {
     //     'paymentFormCode' => "99",
     //     'paymentMethodCode' => "PUE",
     //     'currencyCode' => "USD",
+    //     'exchangeRate' => $tipoCambioUSD,
     //     'typeCode' => "I",
     //     'expeditionZipCode' => "42501",
     //     'series' => "Serie",
@@ -308,8 +309,8 @@ try {
     //                     'fraccionArancelariaId' => "2402200100",
     //                     'cantidadAduana' => "2.00",
     //                     'unidadAduanaId' => "01",
-    //                     'valorUnitarioAduana' => "11.74",
-    //                     'valorDolares' => "23.47"
+    //                     'valorUnitarioAduana' => "10.05",
+    //                     'valorDolares' => "20.09"
     //                 ]
     //             ]
     //         ]
@@ -405,6 +406,7 @@ try {
     //     'paymentFormCode' => "99",
     //     'paymentMethodCode' => "PPD",
     //     'currencyCode' => "USD",
+    //     'exchangeRate' => $tipoCambioUSD,
     //     'typeCode' => "I",
     //     'expeditionZipCode' => "42501",
     //     'series' => "Serie",
@@ -477,6 +479,7 @@ try {
     //     'paymentFormCode' => "99",
     //     'paymentMethodCode' => "PPD",
     //     'currencyCode' => "USD",
+    //     'exchangeRate' => $tipoCambioUSD,
     //     'typeCode' => "I",
     //     'expeditionZipCode' => "42501",
     //     'series' => "Serie",
@@ -727,6 +730,7 @@ try {
     // $invoice = [
     //     'versionCode' => "4.0",
     //     'currencyCode' => "USD",
+    //     'exchangeRate' => $tipoCambioUSD,
     //     'typeCode' => "T",
     //     'expeditionZipCode' => "42501",
     //     'series' => "Serie",
@@ -821,6 +825,7 @@ try {
     // $invoice = [
     //     'versionCode' => "4.0",
     //     'currencyCode' => "USD",
+    //     'exchangeRate' => $tipoCambioUSD,
     //     'typeCode' => "T",
     //     'expeditionZipCode' => "42501",
     //     'series' => "Serie",
@@ -891,6 +896,7 @@ try {
     //     'paymentFormCode' => "99",
     //     'paymentMethodCode' => "PPD",
     //     'currencyCode' => "USD",
+    //     'exchangeRate' => $tipoCambioUSD,
     //     'typeCode' => "I",
     //     'expeditionZipCode' => "42501",
     //     'series' => "Serie",
