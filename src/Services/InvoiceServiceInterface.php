@@ -113,8 +113,8 @@ interface InvoiceServiceInterface extends FiscalApiServiceInterface
      *         fraccionArancelariaId?: ?string,         // c_FraccionArancelaria
      *         cantidadAduana?: string|float|null,      // mayor o igual a 0.001, 3 decimales
      *         unidadAduanaId?: ?string,                // c_UnidadAduana
-     *         valorUnitarioAduana?: string|float|null, // mayor o igual a cero, 2 decimales
-     *         valorDolares: string|float,              // obligatorio. Mayor o igual a cero, 2 decimales
+     *         valorUnitarioAduana?: string|float|null, // mayor o igual a cero, hasta 6 decimales
+     *         valorDolares: string|float,              // obligatorio. Mayor o igual a cero, hasta 4 decimales
      *         descripcionesEspecificas?: ?array<array{
      *             marca: string,                       // obligatorio, hasta 35 caracteres
      *             modelo?: ?string,                    // hasta 80 caracteres
