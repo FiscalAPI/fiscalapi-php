@@ -34,7 +34,7 @@ interface InvoiceServiceInterface extends FiscalApiServiceInterface
      * Escala decimal: el SAT valida la cantidad de decimales de varios campos y json_encode descarta los
      * ceros finales de un float (0.160000 se transmite como 0.16, lo que provoca CFDI40179 en
      * cfdi:TasaOCuota y CCE122 en cce20:TotalUSD). Para conservar la escala, esos campos se envían como
-     * string con los decimales literales: 'taxRate' => '0.160000', 'base' => '2.500000', 'tipoCambioUSD' => '16.9722',
+     * string con los decimales literales: 'taxRate' => '0.160000', 'base' => '2.500000', 'tipoCambioUSD' => '19.9072',
      * 'cantidadAduana' => '1.000', 'valorUnitarioAduana' => '120.00', 'valorDolares' => '120.00'.
      * La API acepta número o string en los campos decimales.
      *
@@ -130,6 +130,13 @@ interface InvoiceServiceInterface extends FiscalApiServiceInterface
      * 'localidad', 'municipio', 'estado', 'codigoPostal'), y solo 'paisId' conserva el sufijo. La
      * asimetría es intencional: reutilizar una sola forma para los tres domicilios produce un complemento
      * inválido.
+     *
+     * Tipo de cambio: 'exchangeRate' es obligatorio con una moneda ('currencyCode') distinta de MXN y XXX, con el valor del
+     * día de la operación; con MXN y XXX puede omitirse. En 'complement.payment' sigue la moneda del pago.
+     *
+     * Comprobante SPEI en 'complement.payment' (opcional, los cuatro datos o ninguno): 'paymentTypeCode' (TipoCadPago,
+     * '01'), 'base64PaymentCertificate' (CertPago, en base64), 'paymentOriginalString' (CadPago) y 'signatureValue'
+     * (SelloPago, en base64).
      *
      * Factura global de tickets (Auto CFDI): 'items[].ticketId' (string, opcional) liga el concepto a su ticket.
      * Solo en una global de ingreso (typeCode 'I' con 'globalInformation') con el emisor por referencia

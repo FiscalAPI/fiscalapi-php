@@ -548,7 +548,7 @@ $apiResponse = $client->getInvoiceService()->create([
             'claveDePedimentoId' => "A1",
             'certificadoOrigen' => 0,
             'incotermId' => "FOB",
-            'tipoCambioUSD' => "16.9722",   // string: conserva los 4 decimales
+            'tipoCambioUSD' => "19.9072",   // string: conserva los 4 decimales
             'emisor' => [
                 'domicilio' => [
                     'calle' => "CALLE DEL PAPEL",
@@ -575,8 +575,8 @@ $apiResponse = $client->getInvoiceService()->create([
                     'fraccionArancelariaId' => "2402200100",
                     'cantidadAduana' => "2.00",
                     'unidadAduanaId' => "01",
-                    'valorUnitarioAduana' => "11.74",
-                    'valorDolares' => "23.47"
+                    'valorUnitarioAduana' => "10.05",
+                    'valorDolares' => "20.09"
                 ]
             ]
         ]

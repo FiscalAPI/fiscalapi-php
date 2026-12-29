@@ -14,17 +14,7 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
-        
-      - name: Debug info
-        env:
-          GIT_REF: ${{ github.ref }}
-          REPOSITORY: ${{ github.repository }}
-          EVENT_NAME: ${{ github.event_name }}
-        run: |
-          echo "Tag: $GIT_REF"
-          echo "Repository: $REPOSITORY"
-          echo "Event name: $EVENT_NAME"
-      
+
       # La API de Packagist solo documenta el token en la query string; sin -v para que curl no imprima la URL.
       - name: Update Packagist
         env:

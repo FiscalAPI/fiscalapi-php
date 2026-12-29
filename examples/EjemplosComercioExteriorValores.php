@@ -11,7 +11,7 @@ require_once __DIR__ . '/../vendor/autoload.php';
 // Ejemplos del complemento Comercio Exterior 2.0 emitiendo emisor y receptor por valores.
 //
 // Los campos decimales sensibles al SAT viajan como string con los decimales literales
-// ('taxRate' => "0.160000", 'tipoCambioUSD' => "16.9722", 'valorDolares' => "120.00").
+// ('taxRate' => "0.160000", 'tipoCambioUSD' => "19.9072", 'valorDolares' => "120.00").
 // json_encode descarta los ceros finales de un float, y el SAT rechaza el comprobante con
 // CFDI40179 en cfdi:TasaOCuota o CCE122 en cce20:TotalUSD cuando la escala no corresponde.
 //
@@ -54,6 +54,7 @@ try {
     //     'paymentFormCode' => "99",
     //     'paymentMethodCode' => "PUE",
     //     'currencyCode' => "USD",
+    //     'exchangeRate' => "19.9072",
     //     'typeCode' => "I",
     //     'expeditionZipCode' => "42501",
     //     'series' => "CCE",
@@ -245,7 +246,7 @@ try {
     //             'claveDePedimentoId' => "A1",
     //             'certificadoOrigen' => 0,
     //             'incotermId' => "CIF",
-    //             'tipoCambioUSD' => "16.9722",
+    //             'tipoCambioUSD' => "19.9072",
     //             'emisor' => [
     //                 'domicilio' => [
     //                     'calle' => "Av Siempre viva",
@@ -373,7 +374,7 @@ try {
     //             'claveDePedimentoId' => "A1",
     //             'certificadoOrigen' => 0,
     //             'incotermId' => "FOB",
-    //             'tipoCambioUSD' => "16.9722",
+    //             'tipoCambioUSD' => "19.9072",
     //             'emisor' => [
     //                 'domicilio' => [
     //                     'calle' => "CALLE DEL PAPEL",
@@ -400,8 +401,8 @@ try {
     //                     'fraccionArancelariaId' => "2402200100",
     //                     'cantidadAduana' => "2.00",
     //                     'unidadAduanaId' => "01",
-    //                     'valorUnitarioAduana' => "11.74",
-    //                     'valorDolares' => "23.47"
+    //                     'valorUnitarioAduana' => "10.05",
+    //                     'valorDolares' => "20.09"
     //                 ]
     //             ]
     //         ]
@@ -483,7 +484,7 @@ try {
     //             'claveDePedimentoId' => "A1",
     //             'certificadoOrigen' => 0,
     //             'incotermId' => "FOB",
-    //             'tipoCambioUSD' => "16.9722",
+    //             'tipoCambioUSD' => "19.9072",
     //             'emisor' => [
     //                 'domicilio' => [
     //                     'calle' => "CALLE DEL PAPEL",
@@ -532,6 +533,7 @@ try {
     //     'paymentFormCode' => "99",
     //     'paymentMethodCode' => "PPD",
     //     'currencyCode' => "USD",
+    //     'exchangeRate' => "19.9072",
     //     'typeCode' => "I",
     //     'expeditionZipCode' => "42501",
     //     'series' => "CCE",
@@ -595,7 +597,7 @@ try {
     //             'claveDePedimentoId' => "A1",
     //             'certificadoOrigen' => 0,
     //             'incotermId' => "FOB",
-    //             'tipoCambioUSD' => "16.9722",
+    //             'tipoCambioUSD' => "19.9072",
     //             'emisor' => [
     //                 'domicilio' => [
     //                     'calle' => "CALLE DEL PAPEL",
@@ -644,6 +646,7 @@ try {
     //     'paymentFormCode' => "99",
     //     'paymentMethodCode' => "PPD",
     //     'currencyCode' => "USD",
+    //     'exchangeRate' => "19.9072",
     //     'typeCode' => "I",
     //     'expeditionZipCode' => "42501",
     //     'series' => "CCE",
@@ -711,7 +714,7 @@ try {
     //             'claveDePedimentoId' => "A1",
     //             'certificadoOrigen' => 0,
     //             'incotermId' => "FOB",
-    //             'tipoCambioUSD' => "16.9722",
+    //             'tipoCambioUSD' => "19.9072",
     //             'emisor' => [
     //                 'domicilio' => [
     //                     'calle' => "CALLE DEL PAPEL",
@@ -910,7 +913,7 @@ try {
     //             'claveDePedimentoId' => "A1",
     //             'certificadoOrigen' => 0,
     //             'incotermId' => "FOB",
-    //             'tipoCambioUSD' => "16.9722",
+    //             'tipoCambioUSD' => "19.9072",
     //             'emisor' => [
     //                 'domicilio' => [
     //                     'calle' => "CALLE DEL PAPEL",
@@ -956,6 +959,7 @@ try {
     // $invoice = [
     //     'versionCode' => "4.0",
     //     'currencyCode' => "USD",
+    //     'exchangeRate' => "19.9072",
     //     'typeCode' => "T",
     //     'expeditionZipCode' => "42501",
     //     'series' => "CCE",
@@ -1004,7 +1008,7 @@ try {
     //             'claveDePedimentoId' => "A1",
     //             'certificadoOrigen' => 0,
     //             'incotermId' => "FCA",
-    //             'tipoCambioUSD' => "16.9722",
+    //             'tipoCambioUSD' => "19.9072",
     //             'emisor' => [
     //                 'domicilio' => [
     //                     'calle' => "CALLE DEL PAPEL",
@@ -1068,6 +1072,7 @@ try {
     // $invoice = [
     //     'versionCode' => "4.0",
     //     'currencyCode' => "USD",
+    //     'exchangeRate' => "19.9072",
     //     'typeCode' => "T",
     //     'expeditionZipCode' => "42501",
     //     'series' => "CCE",
@@ -1115,7 +1120,7 @@ try {
     //             'claveDePedimentoId' => "A1",
     //             'certificadoOrigen' => 0,
     //             'incotermId' => "FOB",
-    //             'tipoCambioUSD' => "16.9722",
+    //             'tipoCambioUSD' => "19.9072",
     //             'emisor' => [
     //                 'domicilio' => [
     //                     'calle' => "CALLE DEL PAPEL",
@@ -1163,6 +1168,7 @@ try {
     //     'paymentFormCode' => "99",
     //     'paymentMethodCode' => "PPD",
     //     'currencyCode' => "USD",
+    //     'exchangeRate' => "19.9072",
     //     'typeCode' => "I",
     //     'expeditionZipCode' => "42501",
     //     'series' => "CCE",
@@ -1232,7 +1238,7 @@ try {
     //             'claveDePedimentoId' => "A1",
     //             'certificadoOrigen' => 0,
     //             'incotermId' => "FOB",
-    //             'tipoCambioUSD' => "16.9722",
+    //             'tipoCambioUSD' => "19.9072",
     //             'emisor' => [
     //                 'domicilio' => [
     //                     'calle' => "CALLE DEL PAPEL",
