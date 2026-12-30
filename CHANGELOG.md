@@ -2,6 +2,12 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.603] - 2026-12-29
+
+### Documentación
+
+- `InvoiceServiceInterface`: en Comercio Exterior, `valorDolares` admite hasta 4 decimales y `valorUnitarioAduana` hasta 6. El código del SDK no cambia respecto a 4.0.601.
+
 ## [4.0.601] - 2026-12-29
 
 ### Cambios incompatibles (BREAKING)
